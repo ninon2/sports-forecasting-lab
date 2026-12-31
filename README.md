@@ -75,7 +75,7 @@ Si le dossier du projet change de place, relancez `scripts/install_timers.sh`.
 
 | Domaine | Mise en œuvre |
 |---|---|
-| CI (GitHub Actions) | Secrets (gitleaks), lint (ruff), 105 tests sur Python 3.10 et 3.12, analyse du code (bandit), dépendances et IaC (trivy), Terraform validé, image Docker construite, démarrée, scannée, avec SBOM |
+| CI (GitHub Actions) | Secrets (gitleaks), lint (ruff), 105 tests sur Python 3.11 et 3.12, analyse du code (bandit), dépendances et IaC (trivy), Terraform validé, image Docker construite, démarrée, scannée, avec SBOM |
 | Conteneur | `Dockerfile` multi-étapes, image figée par empreinte, utilisateur non root ; `compose.yaml` en lecture seule, sans capacités, sur 127.0.0.1 |
 | Cloud | `infra/terraform/` : S3 chiffré par KMS, registre ECR immuable, rôle IAM pour la CI par OIDC (aucune clé permanente) |
 | Sécurité | `SECURITY.md` : contrôles, exceptions datées, réglages GitHub recommandés |

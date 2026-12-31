@@ -1,7 +1,7 @@
 # Dépendances d'exécution, versions figées (mises à jour par Dependabot, vérifiées par la CI).
 numpy==2.2.6
 pandas==2.3.3
-pyarrow==23.0.1
+pyarrow==26.0.1
 scipy==1.15.3
 scikit-learn==1.7.2
 # Exception de sécurité documentée dans SECURITY.md (CVE-2026-92786, aucun correctif publié).
