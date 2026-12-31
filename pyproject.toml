@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dashboard = ["streamlit>=1.30", "altair>=5"]
+dashboard = ["streamlit>=1.67", "altair>=5", "pillow>=13.0.0"]
 dev = ["pytest>=8", "ruff>=0.17", "bandit>=1.9"]
 catboost = ["catboost>=1.2"]
 

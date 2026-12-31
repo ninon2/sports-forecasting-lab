@@ -8,5 +8,9 @@ scikit-learn==1.7.2
 lightgbm==4.6.0
 requests==2.34.2
 PyYAML==6.0.5
-streamlit==1.54.0
+streamlit==1.69.0
+# Pillow : dépendance de streamlit, épinglée pour corriger 5 failles critiques de la 12.x
+# (CVE-2026-112393, -112398, -112403, -112900, -96639). Reste GHSA-rr9w-vmjp-9cg9 (moyenne,
+# ImageMath, non utilisé ici, aucun correctif publié).
+pillow==13.0.0
 altair==6.0.0
