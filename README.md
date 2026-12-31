@@ -206,3 +206,7 @@ piloter les transitions.
 - Littérature ayant guidé les priorités : calibration plutôt que précision (NBA, 2024),
   xG + Skellam + calibration isotone (Bundesliga, 2026), fragilité des stratégies ML non filtrées
   (cinq championnats, 2025).
+
+## Licence
+
+Code sous licence MIT (voir `LICENSE`). Elle couvre le code seulement : les données téléchargées restent soumises aux conditions de leurs sources (FDJ, Football-Data, API-Football, The Odds API).
