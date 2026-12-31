@@ -1,0 +1,10 @@
+[Unit]
+Description=Prévision des matchs à venir — mardi et vendredi 10h
+
+[Timer]
+OnCalendar=Tue,Fri *-*-* 10:00:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

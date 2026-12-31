@@ -1,0 +1,9 @@
+[Unit]
+Description=Compositions API-Football chaque jour (quota gratuit remis à zéro à minuit UTC)
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

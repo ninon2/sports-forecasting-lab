@@ -1,0 +1,4 @@
+# Configuration utilisée par les tâches planifiées (prévision et notation hebdomadaires).
+# Pour changer de modèle de référence, modifier uniquement la ligne extends.
+extends: reference_v2.yaml
+run_name: live_weekly

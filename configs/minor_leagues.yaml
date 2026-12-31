@@ -1,0 +1,6 @@
+# Hypothèse (déclarée avant le run) : les marchés des championnats moins suivis sont moins efficients.
+# Même protocole, mêmes modèles, même stratégie pré-déclarée que reference_v2.
+extends: reference_v2.yaml
+run_name: minor_leagues_v1
+data:
+  leagues: [SC0, SC1, B1, N1, P1, T1, G1]   # Écosse D1+D2, Belgique, Pays-Bas, Portugal, Turquie, Grèce

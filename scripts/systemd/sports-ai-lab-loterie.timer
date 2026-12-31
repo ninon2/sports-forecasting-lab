@@ -1,0 +1,10 @@
+[Unit]
+Description=Tirages FDJ chaque matin, et le samedi à 18h10 avant le dernier Crescendo
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+OnCalendar=Sat *-*-* 18:10:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Jeux à gratter, chaque lundi
+
+[Timer]
+OnCalendar=Mon *-*-* 08:20:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

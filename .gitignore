@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Données et résultats : retéléchargés ou recalculés localement.
+# Les données FDJ, API-Football et The Odds API ne doivent pas être republiées.
+data/
+reports/
+
+# Documents personnels
+docs/carriere/
+
+# Secrets (les clés sont normalement dans ~/.config/sports-ai-lab/, hors du dépôt)
+.env
+*.key

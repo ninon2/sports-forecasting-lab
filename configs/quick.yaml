@@ -1,0 +1,15 @@
+# Variante rapide (test de fumée) : 2 championnats, 5 saisons.
+extends: default.yaml
+run_name: quick_smoke
+data:
+  leagues: [E0, D1]
+  seasons: ["1920", "2021", "2122", "2223", "2324"]
+evaluation:
+  first_test_season: "2122"
+  first_report_season: "2223"
+  min_train_matches: 600
+  min_meta_matches: 400
+  bootstrap_samples: 500
+simulation:
+  monte_carlo:
+    n_paths: 500

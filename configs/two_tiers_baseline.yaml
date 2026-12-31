@@ -1,0 +1,5 @@
+# Référence : 10 championnats (D1 + D2 de 5 pays), Elo indépendant par championnat.
+extends: default.yaml
+run_name: two_tiers_baseline
+data:
+  leagues: [E0, E1, D1, D2, SP1, SP2, I1, I2, F1, F2]

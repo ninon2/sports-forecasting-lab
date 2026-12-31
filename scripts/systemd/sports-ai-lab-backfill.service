@@ -1,0 +1,12 @@
+[Unit]
+Description=Sports AI Lab — récupération progressive des compositions API-Football (plan gratuit)
+
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PROJECT_DIR@
+ExecStart=@PROJECT_DIR@/scripts/scheduled_backfill.sh
+Restart=on-failure
+RestartSec=15min

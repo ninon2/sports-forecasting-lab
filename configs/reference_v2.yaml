@@ -1,0 +1,10 @@
+# Référence v2 (décidée le 2026-11-12 après comparaison appariée two_tiers_baseline vs two_tiers_pooled) :
+# 10 championnats, Elo commun aux deux divisions de chaque pays (gain significatif pour Elo, logistique,
+# LightGBM, surtout sur les matchs de promus/relégués). La variable « promu/relégué » n'est PAS retenue
+# (aucun gain démontré à l'ablation).
+extends: two_tiers_baseline.yaml
+run_name: reference_v2
+features:
+  elo:
+    pool: country
+    tier_offset: -150

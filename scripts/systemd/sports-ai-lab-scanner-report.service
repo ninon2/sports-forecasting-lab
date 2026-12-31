@@ -1,0 +1,11 @@
+[Unit]
+Description=Sports AI Lab — rapport quotidien du détecteur d écarts
+
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=@PROJECT_DIR@/scripts/scheduled_scanner.sh report
+Restart=on-failure
+RestartSec=15min

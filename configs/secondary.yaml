@@ -1,0 +1,6 @@
+# Hypothèse testée : les marchés des deuxièmes divisions sont-ils moins efficients ?
+# Même protocole, mêmes modèles, même stratégie pré-déclarée que default.yaml.
+extends: default.yaml
+run_name: secondary_leagues_v1
+data:
+  leagues: [E1, D2, SP2, I2, F2]   # Championship, 2. Bundesliga, LaLiga 2, Serie B, Ligue 2

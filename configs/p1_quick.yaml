@@ -1,0 +1,8 @@
+# Test de fumée du candidat P1 (2 championnats).
+extends: quick.yaml
+run_name: p1_quick
+features:
+  groups: [elo, form_goals, form_shots, form_points, venue_form, rest, season_context, pi_ratings, season_stakes]
+models:
+  base: [freq, elo_logit, dixon_coles, logreg, lgbm, catboost]
+  ensemble_members: [elo_logit, dixon_coles, logreg, lgbm, catboost]

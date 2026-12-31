@@ -1,0 +1,10 @@
+[Unit]
+Description=Sports AI Lab — jeux à gratter : règlements et tickets en vente
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=@PROJECT_DIR@/scripts/scheduled_grattage.sh
+Restart=on-failure
+RestartSec=15min

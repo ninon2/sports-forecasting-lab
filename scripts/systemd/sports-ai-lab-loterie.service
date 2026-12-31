@@ -1,0 +1,10 @@
+[Unit]
+Description=Sports AI Lab — tirages FDJ et rapport loteries
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=@PROJECT_DIR@/scripts/scheduled_loterie.sh
+Restart=on-failure
+RestartSec=15min

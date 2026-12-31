@@ -1,0 +1,12 @@
+[Unit]
+Description=Sports AI Research Lab — score (prévisions de recherche, aucune mise réelle)
+After=network-online.target
+
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=@PROJECT_DIR@/scripts/scheduled_live.sh score
+Restart=on-failure
+RestartSec=15min

@@ -1,0 +1,10 @@
+[Unit]
+Description=Notation des prévisions passées — lundi et jeudi 9h
+
+[Timer]
+OnCalendar=Mon,Thu *-*-* 09:00:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

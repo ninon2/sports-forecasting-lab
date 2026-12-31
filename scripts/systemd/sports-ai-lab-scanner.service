@@ -1,0 +1,6 @@
+[Unit]
+Description=Sports AI Lab — détecteur d écarts entre bookmakers (relevés, suivi fictif)
+
+[Service]
+Type=oneshot
+ExecStart=@PROJECT_DIR@/scripts/scheduled_scanner.sh tick

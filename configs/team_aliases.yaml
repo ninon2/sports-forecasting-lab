@@ -1,0 +1,7 @@
+# Normalisation des noms d'équipes : alias -> nom canonique.
+# Football-Data est globalement stable ; ajouter ici tout changement détecté
+# par le contrôle "team_name_drift" de ingestion/source_validation.py.
+aliases:
+  "Nott'm Forest": "Nottingham Forest"
+  "Man United": "Manchester United"
+  "Man City": "Manchester City"

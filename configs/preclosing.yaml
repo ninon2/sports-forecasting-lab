@@ -1,0 +1,7 @@
+# Hypothèse testée : au moment où le prix « d'ouverture » (relevé pré-clôture) est connu,
+# le modèle contient-il une information que le marché n'intègre qu'ensuite, à la clôture ?
+extends: default.yaml
+run_name: preclosing_line_movement_v1
+prediction:
+  mode: preclosing_collection
+  fallback_hours_before_kickoff: 24

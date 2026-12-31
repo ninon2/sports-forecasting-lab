@@ -1,0 +1,10 @@
+# Hypothèse : un Elo commun aux deux divisions (les promus/relégués gardent leur note)
+# et une variable « promu / relégué » améliorent les prévisions hors échantillon.
+# Écart entre divisions déclaré à l'avance (-150), pas optimisé.
+extends: two_tiers_baseline.yaml
+run_name: two_tiers_pooled
+features:
+  elo:
+    pool: country
+    tier_offset: -150
+  groups: [elo, form_goals, form_shots, form_points, venue_form, rest, season_context, promotion]

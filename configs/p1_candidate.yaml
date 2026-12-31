@@ -1,0 +1,9 @@
+# Candidat P1 (déclaré avant le run) : référence v2 + pi-ratings + enjeu de saison + CatBoost.
+# Comparé à reference_v2 sur les mêmes matchs ; chaque groupe jugé à l'ablation.
+extends: reference_v2.yaml
+run_name: p1_candidate
+features:
+  groups: [elo, form_goals, form_shots, form_points, venue_form, rest, season_context, pi_ratings, season_stakes]
+models:
+  base: [freq, elo_logit, dixon_coles, logreg, lgbm, catboost]
+  ensemble_members: [elo_logit, dixon_coles, logreg, lgbm, catboost]

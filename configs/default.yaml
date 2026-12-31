@@ -1,0 +1,151 @@
+# Configuration de référence du Sports AI Research Lab.
+# Toute modification change le hash de configuration enregistré dans le manifeste du run.
+
+run_name: baseline_v1
+random_seed: 42
+
+data:
+  provider: football_data
+  base_url: https://www.football-data.co.uk/mmz4281
+  leagues: [E0, D1, SP1, I1, F1]          # Premier League, Bundesliga, LaLiga, Serie A, Ligue 1
+  seasons: ["1718", "1819", "1920", "2021", "2122", "2223", "2324", "2425", "2526"]
+  source_timezone: Europe/London          # Football-Data publie les heures en heure UK
+  default_kickoff_time: "15:00"           # utilisé si la colonne Time manque (signalé "estimated")
+  result_publication_delay_hours: 2.5     # résultat considéré publié 2h30 après le coup d'envoi
+  # Football-Data relève les cotes "pré-clôture" le vendredi après-midi (week-end)
+  # et le mardi après-midi (milieu de semaine). Horodatage estimé à partir de cette règle.
+  preclosing_collection_weekdays: [1, 4]  # 0=lundi ; 1=mardi, 4=vendredi
+  preclosing_collection_hour: 15
+  max_staleness_days: 400                 # au-delà, les données sont jugées trop anciennes
+  team_aliases_file: configs/team_aliases.yaml
+  # Pays et division de chaque compétition (Elo commun par pays, promotions/relégations).
+  league_meta:
+    E0: {country: ENG, tier: 1}
+    E1: {country: ENG, tier: 2}
+    D1: {country: GER, tier: 1}
+    D2: {country: GER, tier: 2}
+    SP1: {country: ESP, tier: 1}
+    SP2: {country: ESP, tier: 2}
+    I1: {country: ITA, tier: 1}
+    I2: {country: ITA, tier: 2}
+    F1: {country: FRA, tier: 1}
+    F2: {country: FRA, tier: 2}
+    SC0: {country: SCO, tier: 1}
+    SC1: {country: SCO, tier: 2}
+    B1: {country: BEL, tier: 1}
+    N1: {country: NED, tier: 1}
+    P1: {country: POR, tier: 1}
+    T1: {country: TUR, tier: 1}
+    G1: {country: GRE, tier: 1}
+
+prediction:
+  # Moment exact où la prévision est censée être produite (H-1 = 1 h avant le coup d'envoi).
+  horizon_hours_before_kickoff: 1
+  # mode: fixed (défaut, H-N) | preclosing_collection (instant estimé du relevé des cotes pré-clôture)
+  mode: fixed
+  fallback_hours_before_kickoff: 24
+
+features:
+  min_history_matches: 3
+  form_windows: [5, 10]
+  venue_window: 5
+  rest_cap_days: 21
+  groups: [elo, form_goals, form_shots, form_points, venue_form, rest, season_context]
+  pi:                              # pi-ratings (Constantinou & Fenton 2013), paramètres de l'article
+    lambda: 0.035
+    gamma: 0.7
+  stakes:
+    default_relegation_spots: 3    # barrages comptés comme menace
+    relegation_spots: {SP2: 4}
+  elo:
+    initial: 1500
+    k: 20
+    home_advantage: 60
+    new_team_offset: -100          # équipe inconnue (promue) : 1500 - 100
+    season_regression: 0.2         # retour vers la moyenne à chaque nouvelle saison
+    goal_diff_multiplier: true
+    pool: league                   # league | country (Elo commun aux divisions d'un pays)
+    tier_offset: -150              # écart de niveau moyen entre deux divisions (mode country)
+
+evaluation:
+  first_test_season: "1920"        # 1717/18 et 18/19 servent d'historique initial
+  first_report_season: "2021"      # 19/20 sert uniquement à apprendre ensemble/calibration
+  block: month                     # réentraînement au début de chaque mois
+  min_train_matches: 1500
+  min_meta_matches: 1000           # historique hors-échantillon minimal pour ensemble/calibration
+  bootstrap_samples: 2000
+  calibration_bins: 10
+
+models:
+  base: [freq, elo_logit, dixon_coles, logreg, lgbm]
+  ensemble_members: [elo_logit, dixon_coles, logreg, lgbm]
+  calibration: auto                # temperature | isotonic | none | auto
+  primary_model: blend_market      # modèle déclaré à l'avance pour l'audit (pas de sélection a posteriori)
+  dixon_coles:
+    xi_per_day: 0.0019
+    window_days: 1100
+    ridge: 0.05
+    max_goals: 10
+  lgbm:
+    n_estimators: 300
+    learning_rate: 0.03
+    num_leaves: 15
+    min_child_samples: 80
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+  logreg:
+    C: 0.5
+  catboost:                        # réglage de vitesse fixé avant tout résultat (pas d'optimisation)
+    iterations: 200
+    depth: 4
+    learning_rate: 0.08
+    l2_leaf_reg: 5
+
+audit:
+  alpha: 0.05
+  leakage_cutoffs: 4               # nombre de dates de coupure testées (troncature / masquage)
+  ablation_block: season           # blocs plus larges pour limiter le coût
+  stress_missing_fraction: 0.3
+  min_bets_for_financial_claim: 300   # aucune conclusion financière en dessous
+  min_matches_prospective: 300       # suivi live : aucune conclusion favorable en dessous
+  # Anticipation du mouvement des cotes (ouverture -> clôture). Modèle déclaré à l'avance :
+  # un modèle SANS les cotes, sinon le signal est mécaniquement nul.
+  line_movement_primary: ensemble_cal
+  line_movement_models: [ensemble_cal, logreg, elo_logit, dixon_coles, lgbm]
+  line_movement_signal_threshold: 0.02
+
+live:
+  current_season: "2627"       # saison en cours, rafraîchie à chaque prévision
+  meta_seasons_back: 1         # saisons hors échantillon servant à ajuster ensemble/calibration
+  horizon_days: 7              # matchs à venir pris en compte
+  fixtures_url: https://www.football-data.co.uk/fixtures.csv
+  max_days_since_last_result: 21
+  bootstrap_samples: 30        # intervalles d'incertitude par match (0 = désactivé)
+
+simulation:
+  models: [ensemble_cal, blend_market]
+  primary_model: blend_market
+  odds_variants: [avg, avg_haircut, max]   # max = prix irréaliste, présenté comme borne optimiste
+  haircut: 0.02
+  edge_thresholds: [0.02, 0.05, 0.10]
+  primary_edge: 0.05
+  min_odds: 1.3
+  max_odds: 8.0
+  flat_stake: 1.0
+  kelly_fraction: 0.25
+  kelly_cap: 0.02
+  initial_bankroll: 100.0
+  multiples:
+    legs: [2, 3, 4]
+    max_selections_per_day: 4
+  budget:                          # cadrage utilisateur (simulation uniquement)
+    capital: 300.0                 # dont 100 € préservés, jamais misés
+    risk_budget: 200.0             # plafond absolu de pertes
+    stakes: [2.0, 5.0, 10.0]       # mises fixes testées (€)
+    withdraw_shares: [0.0, 0.5, 1.0]   # part de chaque bénéfice journalier mise de côté
+    models: [blend_market, ensemble_cal]
+    n_paths: 1000
+  monte_carlo:
+    n_paths: 2000
+    ruin_threshold: 0.2            # « ruine » = capital < 20 % du capital initial
