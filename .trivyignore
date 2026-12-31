@@ -1,0 +1,6 @@
+# Exceptions de sécurité acceptées. Chacune a une raison, une responsable et une date de fin (voir SECURITY.md).
+
+# LightGBM <= 4.7.0 : écriture hors limites en lisant un modèle texte malveillant. Aucun correctif publié.
+# Le projet ne charge jamais de modèle depuis un fichier : les modèles sont entraînés en mémoire à partir des données.
+# Responsable : mainteneuse du dépôt. Réexamen au plus tard le 30/06/2027 ou dès qu'un correctif paraît.
+CVE-2026-92786 exp:2027-06-30

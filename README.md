@@ -1,5 +1,7 @@
 # Sports Forecasting Lab
 
+[![CI](https://github.com/ninon2/sports-forecasting-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ninon2/sports-forecasting-lab/actions/workflows/ci.yml)
+
 *Laboratoire de prévision probabiliste : football, Loto Foot et loteries FDJ. Python, pandas, scikit-learn, LightGBM, Streamlit.*
 
 > **Résultat principal : aucun modèle ne bat le marché des paris de façon démontrée.** Le projet montre comment l'établir
@@ -69,12 +71,29 @@ systemctl --user --failed      # doit être vide
 Chaque tâche attend le réseau et réessaie (15 min, 4 essais au plus sur 6 h) en cas d'échec.
 Si le dossier du projet change de place, relancez `scripts/install_timers.sh`.
 
+## Qualité, sécurité et déploiement
+
+| Domaine | Mise en œuvre |
+|---|---|
+| CI (GitHub Actions) | Secrets (gitleaks), lint (ruff), 105 tests sur Python 3.10 et 3.12, analyse du code (bandit), dépendances et IaC (trivy), Terraform validé, image Docker construite, démarrée, scannée, avec SBOM |
+| Conteneur | `Dockerfile` multi-étapes, image figée par empreinte, utilisateur non root ; `compose.yaml` en lecture seule, sans capacités, sur 127.0.0.1 |
+| Cloud | `infra/terraform/` : S3 chiffré par KMS, registre ECR immuable, rôle IAM pour la CI par OIDC (aucune clé permanente) |
+| Sécurité | `SECURITY.md` : contrôles, exceptions datées, réglages GitHub recommandés |
+| IA | `docs/MODEL_CARD.md` : usage prévu, données, protocole d'évaluation, résultats, limites |
+
+```bash
+make help          # liste des commandes
+make check         # lint, tests et analyse de sécurité (après make install)
+make docker-up     # tableau de bord en conteneur sur http://localhost:8517
+make tf-check      # format et validité du code Terraform
+```
+
 ## Démarrage
 
 ```bash
 pip install -e ".[dashboard,dev]"        # ou : pip install -r requirements.txt
 
-python -m pytest                          # 102 tests, données synthétiques, sans réseau
+python -m pytest                          # 105 tests, données synthétiques, sans réseau
 python -m agents.orchestrator --config configs/quick.yaml --skip-robustness   # ~1 min
 python -m agents.orchestrator             # run complet : 5 championnats x 9 saisons, avec ablation (~10-15 min)
 python -m agents.orchestrator --offline   # rejoue à partir des fichiers bruts déjà téléchargés

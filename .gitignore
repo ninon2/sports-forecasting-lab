@@ -16,3 +16,12 @@ docs/carriere/
 # Secrets (les clés sont normalement dans ~/.config/sports-ai-lab/, hors du dépôt)
 .env
 *.key
+
+# Terraform
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Outils
+.ruff_cache/

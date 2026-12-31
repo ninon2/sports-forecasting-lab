@@ -11,18 +11,31 @@ dependencies = [
     "scipy>=1.11",
     "scikit-learn>=1.4",
     "lightgbm>=4.0",
-    "requests>=2.31",
-    "PyYAML>=5.4",
+    "requests>=2.33",
+    "PyYAML>=6.0",
 ]
 
 [project.optional-dependencies]
 dashboard = ["streamlit>=1.30", "altair>=5"]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.17", "bandit>=1.9"]
 catboost = ["catboost>=1.2"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 130
+extend-exclude = ["data", "reports"]
+
+[tool.ruff.lint]
+# Étape 1 : erreurs certaines seulement (syntaxe, noms indéfinis, comparaisons invalides).
+# Durcissement prévu : ajouter "F" (imports inutilisés), puis "E", "B" et "S" une fois le code nettoyé.
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "data", "reports"]
 
 [build-system]
 requires = ["setuptools>=64"]

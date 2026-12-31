@@ -4,12 +4,21 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTCOMES = ("H", "D", "A")
+SECRETS_ENV = "SPORTS_AI_LAB_SECRETS"
+
+
+def secret_file(name: str) -> Path:
+    """Chemin d'un fichier de clé : dossier $SPORTS_AI_LAB_SECRETS (secret Docker monté en lecture seule, par exemple),
+    sinon ~/.config/sports-ai-lab/. Les clés ne sont jamais dans le dépôt."""
+    base = os.environ.get(SECRETS_ENV)
+    return (Path(base) if base else Path.home() / ".config" / "sports-ai-lab") / name
 
 
 def _deep_merge(base: dict, override: dict) -> dict:

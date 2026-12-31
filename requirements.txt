@@ -1,11 +1,12 @@
-numpy>=1.26
-pandas>=2.1
-pyarrow>=14
-scipy>=1.11
-scikit-learn>=1.4
-lightgbm>=4.0
-requests>=2.31
-PyYAML>=5.4
-streamlit>=1.30
-altair>=5
-pytest>=8
+# Dépendances d'exécution, versions figées (mises à jour par Dependabot, vérifiées par la CI).
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==23.0.1
+scipy==1.15.3
+scikit-learn==1.7.2
+# Exception de sécurité documentée dans SECURITY.md (CVE-2026-92786, aucun correctif publié).
+lightgbm==4.6.0
+requests==2.34.2
+PyYAML==6.0.5
+streamlit==1.54.0
+altair==6.0.0

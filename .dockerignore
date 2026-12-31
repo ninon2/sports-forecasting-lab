@@ -1,0 +1,14 @@
+# Rien de personnel, de volumineux ou de secret dans le contexte de build
+.git
+.github
+data
+reports
+docs/carriere
+infra
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.venv
+*.key
+.env

@@ -20,8 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from probe_api_football import get  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from core.config import secret_file  # noqa: E402
+
 RAW = ROOT / "data" / "raw" / "api_football"
-KEY_FILE = Path.home() / ".config" / "sports-ai-lab" / "apisports.key"
+KEY_FILE = secret_file("apisports.key")
 # Football-Data -> API-Football (plan gratuit : saisons 2022 à 2024 seulement)
 LEAGUES = {"E0": 39, "E1": 40}
 SEASONS = [2022, 2023, 2024]

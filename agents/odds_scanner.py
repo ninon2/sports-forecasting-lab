@@ -33,10 +33,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from core.config import ROOT
+from core.config import ROOT, secret_file
 
 BASE = "https://api.the-odds-api.com/v4"
-KEY_FILE = Path.home() / ".config" / "sports-ai-lab" / "oddsapi.key"
+KEY_FILE = secret_file("oddsapi.key")
 RAW = ROOT / "data" / "raw" / "the_odds_api"
 OUT_DIR = ROOT / "reports" / "scanner"
 STATE = OUT_DIR / "state.json"

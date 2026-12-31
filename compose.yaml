@@ -1,0 +1,25 @@
+# Tableau de bord en conteneur, accessible seulement depuis la machine (127.0.0.1).
+#   make docker-up        (ou : LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose up -d --build)
+#   puis http://localhost:8517
+services:
+  dashboard:
+    build: .
+    image: sports-forecasting-lab:local
+    # Même identifiant que la personne qui lance : data/ et reports/ restent à elle.
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+    ports:
+      - "127.0.0.1:8517:8501"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ${HOME}/.config/sports-ai-lab:/run/secrets/sports-ai-lab:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped

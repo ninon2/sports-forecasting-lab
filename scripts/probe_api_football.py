@@ -2,7 +2,7 @@
 
 Usage (clé gratuite créée sur le tableau de bord api-football, jamais écrite dans le dépôt) :
     python scripts/probe_api_football.py [--seasons 2019 2021 2023 2025]
-La clé est lue dans ~/.config/sports-ai-lab/apisports.key (hors dépôt), ou dans APISPORTS_KEY.
+La clé est lue dans APISPORTS_KEY, sinon dans $SPORTS_AI_LAB_SECRETS/apisports.key ou ~/.config/sports-ai-lab/apisports.key (hors dépôt).
 
 Consomme environ 4 requêtes par saison testée + 1 (le plan gratuit en autorise 100 par jour).
 Écrit un résumé dans reports/probe_api_football.json.
@@ -52,7 +52,8 @@ def main() -> int:
     ap.add_argument("--league", type=int, default=LEAGUES["Premier League"])
     args = ap.parse_args()
     key = os.environ.get("APISPORTS_KEY")
-    key_file = Path.home() / ".config" / "sports-ai-lab" / "apisports.key"
+    base = os.environ.get("SPORTS_AI_LAB_SECRETS")
+    key_file = (Path(base) if base else Path.home() / ".config" / "sports-ai-lab") / "apisports.key"
     if not key and key_file.exists():
         key = key_file.read_text().strip()
     if not key:
