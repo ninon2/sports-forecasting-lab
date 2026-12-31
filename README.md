@@ -75,7 +75,7 @@ Si le dossier du projet change de place, relancez `scripts/install_timers.sh`.
 
 | Domaine | Mise en œuvre |
 |---|---|
-| CI (GitHub Actions) | Secrets (gitleaks), lint (ruff), 105 tests sur Python 3.11 et 3.12, analyse du code (bandit), dépendances et IaC (trivy), Terraform validé, image Docker construite, démarrée, scannée, avec SBOM |
+| CI (GitHub Actions) | Secrets (gitleaks), lint (ruff), 117 tests sur Python 3.11 et 3.12 (dont les 6 pages du tableau de bord), analyse du code (bandit), dépendances et IaC (trivy), Terraform validé, image Docker construite, démarrée, scannée, avec SBOM |
 | Conteneur | `Dockerfile` multi-étapes, image figée par empreinte, utilisateur non root ; `compose.yaml` en lecture seule, sans capacités, sur 127.0.0.1 |
 | Cloud | `infra/terraform/` : S3 chiffré par KMS, registre ECR immuable, rôle IAM pour la CI par OIDC (aucune clé permanente) |
 | Sécurité | `SECURITY.md` : contrôles, exceptions datées, réglages GitHub recommandés |
@@ -93,7 +93,7 @@ make tf-check      # format et validité du code Terraform
 ```bash
 pip install -e ".[dashboard,dev]"        # ou : pip install -r requirements.txt
 
-python -m pytest                          # 105 tests, données synthétiques, sans réseau
+python -m pytest                          # 117 tests, sans réseau (6 ne tournent qu'avec les données locales)
 python -m agents.orchestrator --config configs/quick.yaml --skip-robustness   # ~1 min
 python -m agents.orchestrator             # run complet : 5 championnats x 9 saisons, avec ablation (~10-15 min)
 python -m agents.orchestrator --offline   # rejoue à partir des fichiers bruts déjà téléchargés

@@ -11,7 +11,7 @@ install: ## Installe les dépendances de développement
 lint: ## Analyse statique du code (ruff)
 	$(PY) -m ruff check .
 
-test: ## Lance les 105 tests (sans réseau)
+test: ## Lance les 117 tests (sans réseau)
 	$(PY) -m pytest -q
 
 security: ## Analyse de sécurité du code (bandit), mêmes seuils que la CI

@@ -17,8 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from agents.picks import confidence_table, latest_live, rank_picks, reference_history, render  # noqa: E402
 from agents.report import MODEL_LABELS  # noqa: E402
+from core import config as C  # noqa: E402
 
-RUNS = ROOT / "reports" / "runs"
+RUNS = C.REPORTS / "runs"
 st.set_page_config(page_title="Sports AI Research Lab", layout="wide")
 
 
@@ -291,7 +292,7 @@ with tabs[6]:
 
 # ------------------------------------------------------------------ prochains matchs (mode live)
 with tabs[7]:
-    live_dir = ROOT / "reports" / "live"
+    live_dir = C.REPORTS / "live"
     st.info("Probabilités de recherche. L'audit historique n'a démontré aucun avantage sur le marché : "
             "ce ne sont pas des conseils de pari.")
     runs_live = sorted([d for d in live_dir.glob("*_*") if (d / "predictions.parquet").exists()], reverse=True)
